@@ -96,6 +96,8 @@
 
 - [X-Frame-Options vs. CSP frame-ancestors: Complete Clickjacking Defense Guide](https://www.dnschecker.space/blog/x-frame-options-clickjacking-defense): Protect your users from clickjacking and UI redress attacks by configuring X-Frame-Options and Content Security Policy frame-ancestors headers properly.
 
+- [DKIM Key Rotation Guide: Why 1024-Bit RSA is Vulnerable and How to Upgrade](https://www.dnschecker.space/blog/dkim-key-rotation-and-2048-bit-keys): Discover why major inbox providers penalize weak 1024-bit DKIM signatures, and follow our step-by-step guide to rotate 2048-bit keys seamlessly.
+
 ## Technical Specifications
 
 - **Pricing:** 100% Free, no registration or credit card required.
