@@ -98,6 +98,8 @@
 
 - [DKIM Key Rotation Guide: Why 1024-Bit RSA is Vulnerable and How to Upgrade](https://www.dnschecker.space/blog/dkim-key-rotation-and-2048-bit-keys): Discover why major inbox providers penalize weak 1024-bit DKIM signatures, and follow our step-by-step guide to rotate 2048-bit keys seamlessly.
 
+- [TCP SYN Flood Attacks & SYN Cookies: How Operating Systems Survive Connection DoS](https://www.dnschecker.space/blog/tcp-syn-flood-mitigation-syn-cookies): Examine the mechanics of TCP SYN floods, backlog queue exhaustion, and how enabling net.ipv4.tcp_syncookies preserves server availability during DoS attacks.
+
 ## Technical Specifications
 
 - **Pricing:** 100% Free, no registration or credit card required.
