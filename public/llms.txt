@@ -100,6 +100,8 @@
 
 - [TCP SYN Flood Attacks & SYN Cookies: How Operating Systems Survive Connection DoS](https://www.dnschecker.space/blog/tcp-syn-flood-mitigation-syn-cookies): Examine the mechanics of TCP SYN floods, backlog queue exhaustion, and how enabling net.ipv4.tcp_syncookies preserves server availability during DoS attacks.
 
+- [Anycast BGP vs. GeoDNS: How Edge CDNs Route Users to the Closest Data Center](https://www.dnschecker.space/blog/anycast-bgp-vs-geodns-traffic-steering): Evaluate the trade-offs between Anycast routing and GeoDNS for global content delivery, disaster recovery failover, and international latency optimization.
+
 ## Technical Specifications
 
 - **Pricing:** 100% Free, no registration or credit card required.
