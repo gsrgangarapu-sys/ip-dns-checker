@@ -104,6 +104,8 @@
 
 - [What is Carrier-Grade NAT (CGNAT)? How ISPs Share IPv4 & Bypass Solutions](https://www.dnschecker.space/blog/carrier-grade-nat-cgnat-and-port-forwarding): Learn why ISPs use Carrier-Grade NAT to share single public IPs among thousands of homes, how to identify if you are behind CGNAT, and bypass methods.
 
+- [DNS Cache Poisoning & Kaminsky Attack: How Source Port Randomization Defends Resolvers](https://www.dnschecker.space/blog/dns-cache-poisoning-kaminsky-attack-defense): A deep dive into DNS cache poisoning vulnerabilities, transaction ID prediction, and how source port randomization and DNSSEC protect DNS resolvers.
+
 ## Technical Specifications
 
 - **Pricing:** 100% Free, no registration or credit card required.
