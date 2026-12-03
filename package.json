@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "prebuild": "node scripts/generate-sitemap.mjs --check",
+    "seo:sitemap": "node scripts/generate-sitemap.mjs",
+    "seo:verify": "node scripts/verify-production.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "indexnow": "node scripts/indexnow.js",
@@ -17,7 +20,8 @@
     "seo:publish": "node scripts/seo-automation/publish-article.js",
     "seo:gsc": "node scripts/seo-automation/gsc-ga4-integration.js",
     "seo:monitor": "node scripts/seo-monitor.js",
-    "seo:daily": "node scripts/seo-automation/daily-auto-blog.js",
+    "seo:daily": "node scripts/verify-production.mjs --live",
+    "seo:draft:catalog": "node scripts/seo-automation/daily-auto-blog.js",
     "seo:notify": "node scripts/seo-automation/notify-chat.js"
   },
   "dependencies": {

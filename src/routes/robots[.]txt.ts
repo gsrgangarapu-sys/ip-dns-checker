@@ -39,7 +39,6 @@ export const Route = createFileRoute("/robots.txt")({
           "Allow: /",
           "",
           "Sitemap: https://www.dnschecker.space/sitemap.xml",
-          "LLMs-Txt: https://www.dnschecker.space/llms.txt",
         ].join("\n");
 
         return new Response(robotsTxt, {

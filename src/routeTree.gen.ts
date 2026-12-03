@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlacklistRouteImport } from './routes/blacklist'
 import { Route as DnsRouteImport } from './routes/dns'
+import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as EmailRouteImport } from './routes/email'
 import { Route as GeoRouteImport } from './routes/geo'
 import { Route as HeadersRouteImport } from './routes/headers'
@@ -21,7 +22,6 @@ import { Route as MyIpRouteImport } from './routes/my-ip'
 import { Route as PortsRouteImport } from './routes/ports'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapRouteImport } from './routes/sitemap'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SslRouteImport } from './routes/ssl'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WhoisRouteImport } from './routes/whois'
@@ -41,6 +41,11 @@ const BlacklistRoute = BlacklistRouteImport.update({
 const DnsRoute = DnsRouteImport.update({
   id: '/dns',
   path: '/dns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialPolicyRoute = EditorialPolicyRouteImport.update({
+  id: '/editorial-policy',
+  path: '/editorial-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmailRoute = EmailRouteImport.update({
@@ -88,11 +93,6 @@ const SitemapRoute = SitemapRouteImport.update({
   path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SslRoute = SslRouteImport.update({
   id: '/ssl',
   path: '/ssl',
@@ -123,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blacklist': typeof BlacklistRoute
   '/dns': typeof DnsRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/email': typeof EmailRoute
   '/geo': typeof GeoRoute
   '/headers': typeof HeadersRoute
@@ -132,7 +133,6 @@ export interface FileRoutesByFullPath {
   '/ports': typeof PortsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap': typeof SitemapRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ssl': typeof SslRoute
   '/tools': typeof ToolsRoute
   '/whois': typeof WhoisRoute
@@ -143,6 +143,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blacklist': typeof BlacklistRoute
   '/dns': typeof DnsRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/email': typeof EmailRoute
   '/geo': typeof GeoRoute
   '/headers': typeof HeadersRoute
@@ -152,7 +153,6 @@ export interface FileRoutesByTo {
   '/ports': typeof PortsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap': typeof SitemapRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ssl': typeof SslRoute
   '/tools': typeof ToolsRoute
   '/whois': typeof WhoisRoute
@@ -164,6 +164,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/blacklist': typeof BlacklistRoute
   '/dns': typeof DnsRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/email': typeof EmailRoute
   '/geo': typeof GeoRoute
   '/headers': typeof HeadersRoute
@@ -173,7 +174,6 @@ export interface FileRoutesById {
   '/ports': typeof PortsRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap': typeof SitemapRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ssl': typeof SslRoute
   '/tools': typeof ToolsRoute
   '/whois': typeof WhoisRoute
@@ -186,6 +186,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blacklist'
     | '/dns'
+    | '/editorial-policy'
     | '/email'
     | '/geo'
     | '/headers'
@@ -195,7 +196,6 @@ export interface FileRouteTypes {
     | '/ports'
     | '/robots.txt'
     | '/sitemap'
-    | '/sitemap.xml'
     | '/ssl'
     | '/tools'
     | '/whois'
@@ -206,6 +206,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blacklist'
     | '/dns'
+    | '/editorial-policy'
     | '/email'
     | '/geo'
     | '/headers'
@@ -215,7 +216,6 @@ export interface FileRouteTypes {
     | '/ports'
     | '/robots.txt'
     | '/sitemap'
-    | '/sitemap.xml'
     | '/ssl'
     | '/tools'
     | '/whois'
@@ -226,6 +226,7 @@ export interface FileRouteTypes {
     | '/'
     | '/blacklist'
     | '/dns'
+    | '/editorial-policy'
     | '/email'
     | '/geo'
     | '/headers'
@@ -235,7 +236,6 @@ export interface FileRouteTypes {
     | '/ports'
     | '/robots.txt'
     | '/sitemap'
-    | '/sitemap.xml'
     | '/ssl'
     | '/tools'
     | '/whois'
@@ -247,6 +247,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlacklistRoute: typeof BlacklistRoute
   DnsRoute: typeof DnsRoute
+  EditorialPolicyRoute: typeof EditorialPolicyRoute
   EmailRoute: typeof EmailRoute
   GeoRoute: typeof GeoRoute
   HeadersRoute: typeof HeadersRoute
@@ -256,7 +257,6 @@ export interface RootRouteChildren {
   PortsRoute: typeof PortsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapRoute: typeof SitemapRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SslRoute: typeof SslRoute
   ToolsRoute: typeof ToolsRoute
   WhoisRoute: typeof WhoisRoute
@@ -285,6 +285,13 @@ declare module '@tanstack/react-router' {
       path: '/dns'
       fullPath: '/dns'
       preLoaderRoute: typeof DnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-policy': {
+      id: '/editorial-policy'
+      path: '/editorial-policy'
+      fullPath: '/editorial-policy'
+      preLoaderRoute: typeof EditorialPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/email': {
@@ -350,13 +357,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ssl': {
       id: '/ssl'
       path: '/ssl'
@@ -399,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlacklistRoute: BlacklistRoute,
   DnsRoute: DnsRoute,
+  EditorialPolicyRoute: EditorialPolicyRoute,
   EmailRoute: EmailRoute,
   GeoRoute: GeoRoute,
   HeadersRoute: HeadersRoute,
@@ -408,7 +409,6 @@ const rootRouteChildren: RootRouteChildren = {
   PortsRoute: PortsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapRoute: SitemapRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SslRoute: SslRoute,
   ToolsRoute: ToolsRoute,
   WhoisRoute: WhoisRoute,

@@ -16,10 +16,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { sendGoogleChatNotification } from './notify-chat.js';
-import { submitIndexNow } from '../indexnow.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -603,10 +600,8 @@ export async function runDailyAutoBlog() {
   console.log("==================================================\n");
 
   const blogFilePath = path.resolve(__dirname, "../../src/data/blogArticles.tsx");
-  const sitemapXmlPath = path.resolve(__dirname, "../../public/sitemap.xml");
-  const llmsTxtPath = path.resolve(__dirname, "../../public/llms.txt");
 
-  let currentBlogSource = fs.readFileSync(blogFilePath, 'utf-8');
+  const currentBlogSource = fs.readFileSync(blogFilePath, 'utf-8');
 
   // Select next unwritten topic from the 8-pillar catalog
   let selected = null;
@@ -620,18 +615,7 @@ export async function runDailyAutoBlog() {
   // Gracefully stop if all catalog topics are already published
   // NEVER generate fallback duplicate articles with random timestamps
   if (!selected) {
-    console.log("✓ All catalog pillar topics are already published.");
-    console.log("✓ Skipping publication to prevent duplicate content or search quality penalties.");
-    try {
-      await sendGoogleChatNotification({
-        title: `[DNSChecker SEO] Topic Catalog Complete`,
-        subtitle: `All ${PILLAR_TOPICS.length} predefined topics are currently published`,
-        text: `The automated blog runner completed its scan and verified that all catalog articles are published and live in sitemap.xml. To maintain search quality and avoid near-duplicate content penalties, no new article was generated today. Add more topics to PILLAR_TOPICS in scripts/seo-automation/daily-auto-blog.js to resume new daily publications.`,
-        status: "INFO"
-      });
-    } catch (e) {
-      // ignore
-    }
+    console.log("No unpublished catalog topics remain.");
     return;
   }
 
@@ -682,7 +666,7 @@ export async function runDailyAutoBlog() {
     title: "${selected.title.replace(/"/g, '\\"')}",
     subtitle: "${selected.subtitle.replace(/"/g, '\\"')}",
     category: "${selected.category}",
-    status: "published",
+    status: "draft",
     readTime: "${selected.readTime}",
     date: "November 2026",
     updatedDate: "${today}",
@@ -764,88 +748,10 @@ export async function runDailyAutoBlog() {
   },`;
 
   // Inject into blogArticles.tsx before the closing bracket of ALL_ARTICLES
-  const helperMarker = "export function getAllArticles";
-  const helperIdx = currentBlogSource.lastIndexOf(helperMarker);
-  if (helperIdx === -1) {
-    throw new Error("Could not find helper utilities marker in blogArticles.tsx");
-  }
-  const arrayEndIdx = currentBlogSource.lastIndexOf("];", helperIdx);
-  if (arrayEndIdx === -1) {
-    throw new Error("Could not find closing array marker `];` in blogArticles.tsx");
-  }
-
-  let before = currentBlogSource.slice(0, arrayEndIdx).trimEnd();
-  if (before.endsWith("}") && !before.endsWith("},")) {
-    before += ",";
-  }
-
-  currentBlogSource = before + "\n" + articleEntry + "\n" + currentBlogSource.slice(arrayEndIdx);
-  fs.writeFileSync(blogFilePath, currentBlogSource, 'utf-8');
-  console.log("✓ Appended new article to src/data/blogArticles.tsx");
-
-  // Update public/sitemap.xml
-  if (fs.existsSync(sitemapXmlPath)) {
-    let sitemapXml = fs.readFileSync(sitemapXmlPath, 'utf-8');
-    const newXmlEntry = `  <url>\n    <loc>${liveUrl}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.85</priority>\n  </url>\n</urlset>`;
-    if (!sitemapXml.includes(liveUrl)) {
-      sitemapXml = sitemapXml.replace('</urlset>', newXmlEntry);
-      fs.writeFileSync(sitemapXmlPath, sitemapXml, 'utf-8');
-      console.log("✓ Updated public/sitemap.xml");
-    }
-  }
-
-  // Update public/llms.txt
-  if (fs.existsSync(llmsTxtPath)) {
-    let llmsTxt = fs.readFileSync(llmsTxtPath, 'utf-8');
-    const newLlmsEntry = `- [${selected.title}](${liveUrl}): ${selected.excerpt}\n\n## Technical Specifications`;
-    if (!llmsTxt.includes(liveUrl)) {
-      llmsTxt = llmsTxt.replace('## Technical Specifications', newLlmsEntry);
-      fs.writeFileSync(llmsTxtPath, llmsTxt, 'utf-8');
-      console.log("✓ Updated public/llms.txt");
-    }
-  }
-
-  // Ping IndexNow
-  try {
-    console.log("Submitting updated URLs to IndexNow...");
-    await submitIndexNow([liveUrl, "https://www.dnschecker.space/blog", "https://www.dnschecker.space/sitemap.xml"]);
-    console.log("✓ IndexNow ping complete.");
-  } catch (err) {
-    console.log("Notice: IndexNow ping skipped or failed non-critically:", err.message);
-  }
-
-  // Notify Google Chat Webhook
-  try {
-    await sendGoogleChatNotification({
-      title: `[DNSChecker SEO] New ${selected.pillar} Guide Published`,
-      subtitle: selected.title,
-      text: `🚀 Daily SEO automation deployed a new high-ranking guide to DNSChecker.space.\n\n• Pillar: ${selected.pillar}\n• Target Keyword: "${selected.primaryKeyword}"\n• Tool Link: https://www.dnschecker.space${selected.toolLink}\n• Live Article: ${liveUrl}\n• Status: Published, Sitemap Updated & Submitted to IndexNow`,
-      url: liveUrl,
-      status: "SUCCESS"
-    });
-    console.log("✓ Google Chat notification dispatched successfully.");
-  } catch (err) {
-    console.error("Failed to notify Google Chat:", err.message);
-  }
-
-  // Git Commit & Push if in local repository
-  try {
-    console.log("\nValidating production build before commit...");
-    execSync("npm run build", { stdio: 'inherit', cwd: repoRoot, env: { ...process.env, VERCEL: "1" } });
-    console.log("\nStaging and pushing changes to GitHub main...");
-    execSync('git add src/data/blogArticles.tsx public/sitemap.xml public/llms.txt scripts/seo-automation/daily-auto-blog.js', { stdio: 'inherit', cwd: repoRoot });
-    execSync(`git commit -m "feat(seo): auto-publish ${selected.pillar} article: ${selected.slug}"`, { stdio: 'inherit', cwd: repoRoot });
-    execSync('git push origin HEAD:main', { stdio: 'inherit', cwd: repoRoot });
-    console.log("✓ Successfully pushed to origin main!");
-  } catch (err) {
-    console.error("Git push step:", err.message);
-  }
-
-  console.log("\n==================================================");
-  console.log("✓ Daily SEO run completed successfully!");
-  console.log("==================================================");
+  console.log(articleEntry);
+  console.log("Draft only. Verify examples against their sources and review overlap before publication.");
 }
 
 if (process.argv[1] && process.argv[1].endsWith("daily-auto-blog.js")) {
-  runDailyAutoBlog();
+  await runDailyAutoBlog();
 }

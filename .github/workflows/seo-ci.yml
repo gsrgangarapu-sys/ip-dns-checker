@@ -1,34 +1,29 @@
-name: SEO CI & Build Validation
+name: Production build and SEO validation
 
 on:
   push:
-    branches: [ main, feat/*, "feat/**" ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  validate:
-    name: Build & Technical SEO Validation
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout Source Code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js Environment
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Validate SEO Content & Schema
-        run: npm run seo:audit
-
-      - name: Build Application Bundle (TanStack Start + Nitro)
+          cache: npm
+      - run: npm ci
+      - name: Build the Vercel production bundle
+        env:
+          VERCEL: '1'
         run: npm run build
-
-      - name: Ping IndexNow (Production Main Only)
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: npm run indexnow
+      - name: Verify sitemap and production SSR
+        run: npm run seo:verify

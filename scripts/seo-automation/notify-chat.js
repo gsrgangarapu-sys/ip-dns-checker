@@ -6,7 +6,7 @@
  * 3. Daily/Weekly SEO ranking and crawl reports
  */
 
-const DEFAULT_WEBHOOK_URL = process.env.GOOGLE_CHAT_WEBHOOK_URL || "https://chat.googleapis.com/v1/spaces/AAQACHJ1rC8/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=1UnFa25iYnNkNqy6yjkmpppbUFxUT0Yf4FUmTX8uWi4";
+const DEFAULT_WEBHOOK_URL = process.env.GOOGLE_CHAT_WEBHOOK_URL;
 
 export async function sendGoogleChatNotification({
   title,
@@ -16,6 +16,10 @@ export async function sendGoogleChatNotification({
   status = "SUCCESS",
   fields = []
 }) {
+  if (!DEFAULT_WEBHOOK_URL) {
+    console.warn("Google Chat notification skipped because the webhook secret is unavailable.");
+    return;
+  }
   const statusEmoji = status === "SUCCESS" ? "🟢" : status === "WARNING" ? "🟡" : "🔴";
 
   const card = {

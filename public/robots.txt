@@ -32,4 +32,3 @@ User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://www.dnschecker.space/sitemap.xml
-LLMs-Txt: https://www.dnschecker.space/llms.txt

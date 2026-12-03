@@ -3207,17 +3207,17 @@ export const ALL_ARTICLES: Article[] = [
     )
   },
 
-  // Email Pillar: DKIM Key Rotation Guide: Why 1024-Bit RSA is Vulnerable and How to Upgrade
+  // Email Pillar: How to Rotate DKIM Selectors and Move to 2048-bit RSA
   {
     id: "dkim-key-rotation-and-2048-bit-keys",
     slug: "dkim-key-rotation-and-2048-bit-keys",
-    title: "DKIM Key Rotation Guide: Why 1024-Bit RSA is Vulnerable and How to Upgrade",
-    subtitle: "Step-by-step transition from deprecated 1024-bit DKIM keys to 2048-bit RSA selectors without interrupting email delivery or failing spam checks.",
+    title: "How to Rotate DKIM Selectors and Move to 2048-bit RSA",
+    subtitle: "Publish a new selector, test signatures, and keep the previous public key available during the transition.",
     category: "Email & Deliverability",
     status: "published",
-    readTime: "8 min read",
+    readTime: "4 min read",
     date: "November 2026",
-    updatedDate: "2026-11-29",
+    updatedDate: "2026-12-03",
     author: {
       name: "DNSChecker Telemetry Team",
       role: "Network Infrastructure & Cyber Defense Specialist"
@@ -3226,71 +3226,36 @@ export const ALL_ARTICLES: Article[] = [
     secondaryKeywords: ["1024 bit dkim weak","rotate dkim keys selector","opendkim key generation","email cryptographic signature"],
     searchIntent: "Informational",
     tags: ["Email", "Networking", "Cybersecurity", "DNSChecker", "SEO"],
-    excerpt: "Discover why major inbox providers penalize weak 1024-bit DKIM signatures, and follow our step-by-step guide to rotate 2048-bit keys seamlessly.",
-    metaDescription: "Learn how to rotate DKIM keys and upgrade from 1024-bit to 2048-bit RSA keys. Prevent spoofing and audit your domain's email authentication records.",
+    excerpt: "Rotate your DKIM selector with overlapping DNS records and verify the new signature before retiring the old key.",
+    metaDescription: "Rotate DKIM to 2048-bit RSA with a new selector. Verify your DNS key, mail signature, and DMARC alignment before removing the old selector.",
     canonicalUrl: "https://www.dnschecker.space/blog/dkim-key-rotation-and-2048-bit-keys",
     toolLink: "/email",
     toolName: "Verify DKIM Records & Selectors",
     tableOfContents: [
-      { id: "overview", title: "Technical Overview & Architecture" },
-      { id: "deep-dive", title: "Step-by-Step Implementation & Diagnostics" },
-      { id: "troubleshooting", title: "Common Pitfalls & Best Practices" },
-      { id: "faq", title: "Frequently Asked Questions" }
+      { id: "overview", title: "RSA key sizes and selectors" },
+      { id: "deep-dive", title: "Rotate a selector without interrupting delivery" },
+      { id: "troubleshooting", title: "Diagnose a failed verification" },
     ],
     faqs: [
-      {
-        question: "How does this directly affect website availability and ranking?",
-        answer: "Consistent network reachability, valid SSL/TLS certificates, proper DNS propagation, and strict email security headers prevent domain reputation degradation, phishing blacklisting, and SEO search ranking drops."
-      },
-      {
-        question: "What is the recommended audit frequency for Email infrastructure?",
-        answer: "Automated continuous monitoring or at minimum a weekly telemetry audit is recommended to identify expired certificates, DNS propagation delays, or unexpected port exposures before they impact users."
-      },
-      {
-        question: "Can I test this without installing terminal utilities?",
-        answer: "Yes, you can run instant diagnostic scans directly using DNSChecker.space's free suite of telemetry and security checking tools."
-      }
+      { question: "Does RFC 8301 prohibit 1024-bit RSA keys?", answer: "No. It sets 1024 bits as the minimum and recommends at least 2048 bits. Mail providers can impose stricter requirements." },
+      { question: "How do I choose which selector to query?", answer: "Read s= and d= from a DKIM-Signature header. Query TXT at s._domainkey.d, substituting the observed values." },
     ],
-    relatedSlugs: ["what-is-my-ip-address", "how-dns-lookup-works", "how-to-check-ssl-certificates"],
+    relatedSlugs: ["dmarc-policy-none-vs-quarantine-vs-reject"],
     content: (
       <div className="space-y-6 text-slate-700 leading-relaxed">
-        <p className="text-lg text-slate-800 font-medium">
-          Maintaining resilient, high-speed internet infrastructure requires continuous visibility into network routing, DNS propagation, TLS encryption, and perimeter firewalls. In this guide, we break down <strong>DKIM Key Rotation Guide: Why 1024-Bit RSA is Vulnerable and How to Upgrade</strong> with actionable terminal commands and production best practices.
-        </p>
-
-        <h2 id="overview" className="text-2xl font-bold text-slate-900 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <Globe className="h-6 w-6 text-emerald-600" />
-          <span>Technical Overview &amp; Architecture</span>
-        </h2>
-        <p>
-          Discover why major inbox providers penalize weak 1024-bit DKIM signatures, and follow our step-by-step guide to rotate 2048-bit keys seamlessly.
-        </p>
-
-        <div className="bg-slate-900 text-slate-100 p-5 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner">
-          <div className="text-slate-400 mb-2"># Terminal Diagnostic Command</div>
-          <div>$ dig +short TXT dnschecker.space && dig +short TXT _dmarc.dnschecker.space</div>
-          <div className="text-emerald-400 mt-2 font-mono whitespace-pre">{"\"v=spf1 include:_spf.google.com ~all\"\n\"v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:dmarc-reports@dnschecker.space\""}</div>
-        </div>
-
-        <h2 id="deep-dive" className="text-2xl font-bold text-slate-900 pt-4 border-t border-slate-100 flex items-center gap-2">
-          <Server className="h-6 w-6 text-emerald-600" />
-          <span>Step-by-Step Implementation &amp; Diagnostics</span>
-        </h2>
-        <p>
-          When diagnosing network anomalies, following a structured telemetry checklist ensures root causes are identified without speculative downtime:
-        </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Step 1: Baseline Verification:</strong> Confirm resolver or target IP reachability via ICMP ping and TCP SYN probing.</li>
-          <li><strong>Step 2: Security &amp; Header Auditing:</strong> Inspect certificate expiry timestamps and response headers for strict security compliance.</li>
-          <li><strong>Step 3: Propagation Verification:</strong> Query authoritative global nameservers to verify record synchronization across continents.</li>
-        </ul>
-
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-          <div>
-            <strong>Interactive Live Verification:</strong> Test your own domain or server instantly using our free <a href="/email" className="underline font-bold text-emerald-700">Verify DKIM Records & Selectors</a>.
-          </div>
-        </div>
+        <p>To rotate DKIM keys without interrupting delivery, publish the new public key under a new selector first. Switch your mail service to the new selector only after DNS resolves it. Keep the old record available while messages signed with the old key are still in transit.</p>
+        <h2 id="overview" className="text-2xl font-bold text-slate-900">RSA key sizes and selectors</h2>
+        <p><a href="https://www.rfc-editor.org/rfc/rfc8301.html#section-3.2" className="underline">RFC 8301, section 3.2</a> sets the minimum RSA signing key size at 1024 bits and recommends at least 2048 bits. Confirm your mail provider supports 2048-bit keys before migrating.</p>
+        <p>The DKIM signature header identifies the signing domain with <code>d=</code> and the key selector with <code>s=</code>. A public TXT query for <code>20230601._domainkey.gmail.com</code> against Google Public DNS on December 3, 2026 returned <code>v=DKIM1; k=rsa; p=…</code> with a 3,600-second TTL. The public key is abbreviated here.</p>
+        <h2 id="deep-dive" className="text-2xl font-bold text-slate-900">Rotate a selector without interrupting delivery</h2>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>Generate the new key with your mail provider and add its TXT or CNAME record at the selector name the provider gives you. Keep the private key with the signing service.</li>
+          <li>Use the <a href="/email" className="underline">Email Authentication Checker</a> to confirm the new selector resolves. For a provider-managed CNAME, follow it to the public key.</li>
+          <li>Switch the signer, send a test message, and read the recipient’s authentication results. Confirm <code>dkim=pass</code>, the new selector in the signature, and alignment with the From domain if you rely on DKIM for DMARC.</li>
+          <li>Keep the previous public key through your provider’s recommended overlap and your mail queue retry window. Remove it after confirming that production mail no longer uses it.</li>
+        </ol>
+        <h2 id="troubleshooting" className="text-2xl font-bold text-slate-900">Diagnose a failed verification</h2>
+        <p>If the lookup returns no key, compare the exact selector and signing domain in the message header with the DNS record. If the record exists and validation fails, check for truncated TXT data, a mismatch between public and private keys, or mail processing that modified signed headers or body content. Use the <a href="/blog/dmarc-policy-none-vs-quarantine-vs-reject" className="underline">DMARC policy guide</a> to investigate alignment separately.</p>
       </div>
     )
   },

@@ -68,9 +68,9 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
         { property: "og:image", content: "https://www.dnschecker.space/og-home.png" },
-        { property: "article:published_time", content: article.date },
+        ...(/^\d{4}-\d{2}-\d{2}$/.test(article.date) ? [{ property: "article:published_time", content: article.date }] : []),
         { property: "article:modified_time", content: article.updatedDate },
-        { property: "article:author", content: article.author.name },
+        { property: "article:author", content: "https://www.dnschecker.space/editorial-policy" },
         { property: "article:section", content: article.category },
         { property: "article:tag", content: article.tags.join(", ") },
         { name: "twitter:card", content: "summary_large_image" },
@@ -139,9 +139,9 @@ export function BlogPostPage() {
       "@id": `https://www.dnschecker.space/blog/${article.slug}`
     },
     "author": {
-      "@type": "Person",
-      "name": article.author.name,
-      "jobTitle": article.author.role
+      "@type": "Organization",
+      "name": "DNSChecker",
+      "url": "https://www.dnschecker.space/editorial-policy"
     },
     "publisher": {
       "@type": "Organization",
@@ -152,7 +152,7 @@ export function BlogPostPage() {
         "url": "https://www.dnschecker.space/favicon.svg"
       }
     },
-    "datePublished": article.date,
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(article.date) ? { datePublished: article.date } : {}),
     "dateModified": article.updatedDate,
     "keywords": [article.primaryKeyword, ...article.secondaryKeywords].join(", "),
     "about": {
@@ -240,11 +240,11 @@ export function BlogPostPage() {
             <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 text-xs text-slate-500">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs shadow-sm">
-                  {article.author.name.charAt(0)}
+                  D
                 </div>
                 <div>
-                  <div className="font-semibold text-slate-900">{article.author.name}</div>
-                  <div className="text-[11px] text-slate-400">{article.author.role}</div>
+                  <Link className="font-semibold text-slate-900 underline" to="/editorial-policy">DNSChecker</Link>
+                  <div className="text-[11px] text-slate-500">Site publisher</div>
                 </div>
               </div>
 
