@@ -1,50 +1,46 @@
 /**
  * IndexNow Instant Submitter for DNSChecker.space
- * Submits all pages and new blog guides to Bing, Yandex, Seznam, and IndexNow endpoints.
+ * Submits all pages from public/sitemap.xml (or provided URLs) to Bing, Yandex, Seznam, and IndexNow endpoints.
  */
 
+import fs from 'fs';
+import path from 'path';
 import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const key = "d9f4e2a1b7c84e3a9f0b1c2d3e4f5a6b";
-const host = "dnschecker.space";
+const host = "www.dnschecker.space";
 const keyLocation = `https://${host}/${key}.txt`;
 
-const defaultUrlList = [
-  `https://${host}/`,
-  `https://${host}/my-ip`,
-  `https://${host}/lookup`,
-  `https://${host}/dns`,
-  `https://${host}/whois`,
-  `https://${host}/ssl`,
-  `https://${host}/blacklist`,
-  `https://${host}/email`,
-  `https://${host}/geo`,
-  `https://${host}/headers`,
-  `https://${host}/hosting`,
-  `https://${host}/ports`,
-  `https://${host}/tools`,
-  `https://${host}/blog`,
-  `https://${host}/sitemap`,
-  `https://${host}/blog/what-is-my-ip-address`,
-  `https://${host}/blog/how-to-find-ip-address-in-windows-cmd`,
-  `https://${host}/blog/ipv4-vs-ipv6-explained`,
-  `https://${host}/blog/how-dns-lookup-works`,
-  `https://${host}/blog/how-to-check-dns-propagation`,
-  `https://${host}/blog/how-to-check-ip-blacklists`,
-  `https://${host}/blog/how-to-check-spf-dkim-dmarc`,
-  `https://${host}/blog/how-to-check-ssl-certificates`,
-  `https://${host}/blog/how-to-find-website-hosting-ip`,
-  `https://${host}/blog/how-to-check-open-ports`,
-  `https://${host}/blog/what-is-reverse-dns-lookup`,
-  `https://${host}/blog/how-to-troubleshoot-dns-errors`,
-  `https://${host}/blog/what-are-dns-records-a-aaaa-mx-txt`,
-  `https://${host}/blog/how-to-check-website-security-headers`,
-  `https://${host}/blog/what-is-dnssec-guide`,
-  `https://${host}/blog/ip-checker-minecraft`,
-  `https://${host}/blog/webrtc-vpn-leak-test`
-];
+function getUrlsFromSitemap() {
+  const sitemapPath = path.resolve(__dirname, '../public/sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const xml = fs.readFileSync(sitemapPath, 'utf-8');
+    const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].trim());
+    if (urls.length > 0) return urls;
+  }
+  return [
+    `https://${host}/`,
+    `https://${host}/my-ip`,
+    `https://${host}/lookup`,
+    `https://${host}/dns`,
+    `https://${host}/whois`,
+    `https://${host}/ssl`,
+    `https://${host}/blacklist`,
+    `https://${host}/email`,
+    `https://${host}/geo`,
+    `https://${host}/headers`,
+    `https://${host}/hosting`,
+    `https://${host}/ports`,
+    `https://${host}/tools`,
+    `https://${host}/blog`,
+    `https://${host}/sitemap`
+  ];
+}
 
-export async function submitIndexNow(urls = defaultUrlList) {
+export async function submitIndexNow(urls = getUrlsFromSitemap()) {
   const payload = {
     host,
     key,

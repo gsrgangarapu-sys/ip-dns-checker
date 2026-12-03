@@ -3092,7 +3092,7 @@ export const ALL_ARTICLES: Article[] = [
 
         <div className="bg-slate-900 text-slate-100 p-5 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner">
           <div className="text-slate-400 mb-2"># Terminal Diagnostic Command</div>
-          <div>$ openssl s_client -connect www.dnschecker.space:443 -servername www.dnschecker.space < /dev/null 2>&1 | openssl x509 -noout -dates -subject</div>
+          <div>{"$ openssl s_client -connect www.dnschecker.space:443 -servername www.dnschecker.space < /dev/null 2>&1 | openssl x509 -noout -dates -subject"}</div>
           <div className="text-emerald-400 mt-2 font-mono whitespace-pre">{"notBefore=Nov  1 00:00:00 2026 GMT\nnotAfter=Feb 28 23:59:59 2027 GMT\nsubject=CN = www.dnschecker.space"}</div>
         </div>
 

@@ -736,7 +736,7 @@ export async function runDailyAutoBlog() {
 
         <div className="bg-slate-900 text-slate-100 p-5 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner">
           <div className="text-slate-400 mb-2"># Terminal Diagnostic Command</div>
-          <div>${terminalSnippet}</div>
+          <div>{${JSON.stringify(terminalSnippet)}}</div>
           <div className="text-emerald-400 mt-2 font-mono whitespace-pre">{${JSON.stringify(terminalOutput)}}</div>
         </div>
 
@@ -830,6 +830,8 @@ export async function runDailyAutoBlog() {
 
   // Git Commit & Push if in local repository
   try {
+    console.log("\nValidating production build before commit...");
+    execSync("npm run build", { stdio: 'inherit', cwd: repoRoot, env: { ...process.env, VERCEL: "1" } });
     console.log("\nStaging and pushing changes to GitHub main...");
     execSync('git add src/data/blogArticles.tsx public/sitemap.xml public/llms.txt scripts/seo-automation/daily-auto-blog.js', { stdio: 'inherit', cwd: repoRoot });
     execSync(`git commit -m "feat(seo): auto-publish ${selected.pillar} article: ${selected.slug}"`, { stdio: 'inherit', cwd: repoRoot });

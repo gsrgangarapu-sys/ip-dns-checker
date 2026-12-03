@@ -194,18 +194,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.dnschecker.space/blog/how-to-perform-whois-lookup</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.dnschecker.space/blog/how-to-track-ip-geolocation</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.dnschecker.space/blog/public-vs-private-ip-ranges-rfc-1918</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>

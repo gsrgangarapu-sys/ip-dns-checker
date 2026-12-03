@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
 import { Seo } from "@/components/Seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -16,6 +16,33 @@ import {
 import { Helmet } from "react-helmet-async";
 
 export const Route = createFileRoute("/blog/$slug")({
+  loader: ({ params }) => {
+    const article = getArticleBySlug(params.slug);
+    if (!article) {
+      throw notFound();
+    }
+    return { article };
+  },
+  notFoundComponent: () => (
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+      <SiteHeader />
+      <main className="flex-1 max-w-3xl mx-auto px-4 py-20 text-center">
+        <AlertCircle className="h-16 w-16 text-rose-500 mx-auto mb-4" />
+        <h1 className="text-3xl font-bold text-slate-900">Article Not Found</h1>
+        <p className="text-sm text-slate-500 mt-2 mb-6">
+          The guide you requested does not exist or has been moved to a new URL.
+        </p>
+        <Link
+          to="/blog"
+          className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Return to All Guides</span>
+        </Link>
+      </main>
+      <SiteFooter />
+    </div>
+  ),
   head: ({ params }) => {
     const article = getArticleBySlug(params.slug);
     if (!article) {
