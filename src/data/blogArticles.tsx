@@ -3646,6 +3646,94 @@ export const ALL_ARTICLES: Article[] = [
       </div>
     )
   },
+
+  // WHOIS Pillar: ICANN Domain Transfer Policy: How Auth-Codes, EPP Status & 60-Day Locks Work
+  {
+    id: "icann-domain-transfer-policy-auth-code-epp",
+    slug: "icann-domain-transfer-policy-auth-code-epp",
+    title: "ICANN Domain Transfer Policy: How Auth-Codes, EPP Status & 60-Day Locks Work",
+    subtitle: "Prevent unauthorized domain transfers and domain theft with EPP clientTransferProhibited flags, registrar transfer codes, and WHOIS email confirmation.",
+    category: "Website & Hosting",
+    status: "published",
+    readTime: "7 min read",
+    date: "November 2026",
+    updatedDate: "2026-12-03",
+    author: {
+      name: "DNSChecker Telemetry Team",
+      role: "Network Infrastructure & Cyber Defense Specialist"
+    },
+    primaryKeyword: "icann domain transfer policy epp auth code",
+    secondaryKeywords: ["clienttransferprohibited status","how to transfer domain name","60 day change of registrant lock","epp authorization code"],
+    searchIntent: "Informational",
+    tags: ["WHOIS", "Networking", "Cybersecurity", "DNSChecker", "SEO"],
+    excerpt: "Understand ICANN's transfer policy, how EPP transfer authorization codes operate, and why keeping registry locks enabled protects valuable domains.",
+    metaDescription: "Step-by-step guide to ICANN domain transfer rules. Understand EPP status codes, 60-day locks, auth-codes, and audit your domain with our WHOIS lookup.",
+    canonicalUrl: "https://www.dnschecker.space/blog/icann-domain-transfer-policy-auth-code-epp",
+    toolLink: "/whois",
+    toolName: "Check Domain EPP Status Codes",
+    tableOfContents: [
+      { id: "overview", title: "Technical Overview & Architecture" },
+      { id: "deep-dive", title: "Step-by-Step Implementation & Diagnostics" },
+      { id: "troubleshooting", title: "Common Pitfalls & Best Practices" },
+      { id: "faq", title: "Frequently Asked Questions" }
+    ],
+    faqs: [
+      {
+        question: "How does this directly affect website availability and ranking?",
+        answer: "Consistent network reachability, valid SSL/TLS certificates, proper DNS propagation, and strict email security headers prevent domain reputation degradation, phishing blacklisting, and SEO search ranking drops."
+      },
+      {
+        question: "What is the recommended audit frequency for WHOIS infrastructure?",
+        answer: "Automated continuous monitoring or at minimum a weekly telemetry audit is recommended to identify expired certificates, DNS propagation delays, or unexpected port exposures before they impact users."
+      },
+      {
+        question: "Can I test this without installing terminal utilities?",
+        answer: "Yes, you can run instant diagnostic scans directly using DNSChecker.space's free suite of telemetry and security checking tools."
+      }
+    ],
+    relatedSlugs: ["what-is-my-ip-address", "how-dns-lookup-works", "how-to-check-ssl-certificates"],
+    content: (
+      <div className="space-y-6 text-slate-700 leading-relaxed">
+        <p className="text-lg text-slate-800 font-medium">
+          Maintaining resilient, high-speed internet infrastructure requires continuous visibility into network routing, DNS propagation, TLS encryption, and perimeter firewalls. In this guide, we break down <strong>ICANN Domain Transfer Policy: How Auth-Codes, EPP Status & 60-Day Locks Work</strong> with actionable terminal commands and production best practices.
+        </p>
+
+        <h2 id="overview" className="text-2xl font-bold text-slate-900 pt-4 border-t border-slate-100 flex items-center gap-2">
+          <Globe className="h-6 w-6 text-emerald-600" />
+          <span>Technical Overview &amp; Architecture</span>
+        </h2>
+        <p>
+          Understand ICANN's transfer policy, how EPP transfer authorization codes operate, and why keeping registry locks enabled protects valuable domains.
+        </p>
+
+        <div className="bg-slate-900 text-slate-100 p-5 rounded-2xl font-mono text-xs overflow-x-auto shadow-inner">
+          <div className="text-slate-400 mb-2"># Terminal Diagnostic Command</div>
+          <div>$ whois -h whois.iana.org dnschecker.space | grep -iE "status|registrar|created"</div>
+          <div className="text-emerald-400 mt-2 font-mono whitespace-pre">{"domain:       SPACE\nstatus:       ACTIVE\nremarks:      Registration service provider for .space TLD"}</div>
+        </div>
+
+        <h2 id="deep-dive" className="text-2xl font-bold text-slate-900 pt-4 border-t border-slate-100 flex items-center gap-2">
+          <Server className="h-6 w-6 text-emerald-600" />
+          <span>Step-by-Step Implementation &amp; Diagnostics</span>
+        </h2>
+        <p>
+          When diagnosing network anomalies, following a structured telemetry checklist ensures root causes are identified without speculative downtime:
+        </p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li><strong>Step 1: Baseline Verification:</strong> Confirm resolver or target IP reachability via ICMP ping and TCP SYN probing.</li>
+          <li><strong>Step 2: Security &amp; Header Auditing:</strong> Inspect certificate expiry timestamps and response headers for strict security compliance.</li>
+          <li><strong>Step 3: Propagation Verification:</strong> Query authoritative global nameservers to verify record synchronization across continents.</li>
+        </ul>
+
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
+          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div>
+            <strong>Interactive Live Verification:</strong> Test your own domain or server instantly using our free <a href="/whois" className="underline font-bold text-emerald-700">Check Domain EPP Status Codes</a>.
+          </div>
+        </div>
+      </div>
+    )
+  },
 ];
 
 // Helper utilities

@@ -106,6 +106,8 @@
 
 - [DNS Cache Poisoning & Kaminsky Attack: How Source Port Randomization Defends Resolvers](https://www.dnschecker.space/blog/dns-cache-poisoning-kaminsky-attack-defense): A deep dive into DNS cache poisoning vulnerabilities, transaction ID prediction, and how source port randomization and DNSSEC protect DNS resolvers.
 
+- [ICANN Domain Transfer Policy: How Auth-Codes, EPP Status & 60-Day Locks Work](https://www.dnschecker.space/blog/icann-domain-transfer-policy-auth-code-epp): Understand ICANN's transfer policy, how EPP transfer authorization codes operate, and why keeping registry locks enabled protects valuable domains.
+
 ## Technical Specifications
 
 - **Pricing:** 100% Free, no registration or credit card required.
