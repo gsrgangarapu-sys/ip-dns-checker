@@ -21,7 +21,7 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!article) {
       throw notFound();
     }
-    return { article };
+    return { slug: params.slug };
   },
   notFoundComponent: () => (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
