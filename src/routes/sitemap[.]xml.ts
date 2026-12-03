@@ -9,21 +9,21 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         // Core tools and static landing pages
         const coreEntries = [
-          { path: "/", priority: "1.0", changefreq: "daily", lastmod: "2026-11-13" },
-          { path: "/my-ip", priority: "0.95", changefreq: "daily", lastmod: "2026-11-13" },
-          { path: "/lookup", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/dns", priority: "0.95", changefreq: "daily", lastmod: "2026-11-13" },
-          { path: "/whois", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/ssl", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/blacklist", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/email", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/geo", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/headers", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/hosting", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/ports", priority: "0.9", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/tools", priority: "0.85", changefreq: "weekly", lastmod: "2026-11-13" },
-          { path: "/blog", priority: "0.9", changefreq: "daily", lastmod: "2026-11-13" },
-          { path: "/sitemap", priority: "0.7", changefreq: "weekly", lastmod: "2026-11-13" },
+          { path: "/", priority: "1.0", changefreq: "daily", lastmod: "2026-12-03" },
+          { path: "/my-ip", priority: "0.95", changefreq: "daily", lastmod: "2026-12-03" },
+          { path: "/lookup", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/dns", priority: "0.95", changefreq: "daily", lastmod: "2026-12-03" },
+          { path: "/whois", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/ssl", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/blacklist", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/email", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/geo", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/headers", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/hosting", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/ports", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/tools", priority: "0.85", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/blog", priority: "0.9", changefreq: "daily", lastmod: "2026-12-03" },
+          { path: "/sitemap", priority: "0.7", changefreq: "weekly", lastmod: "2026-12-03" },
         ];
 
         // All blog articles
