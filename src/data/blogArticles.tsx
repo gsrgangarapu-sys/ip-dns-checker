@@ -151,7 +151,7 @@ export const ALL_ARTICLES: Article[] = [
     status: "published",
     readTime: "5 min read",
     date: "November 2026",
-    updatedDate: "2026-11-13",
+    updatedDate: "2026-12-07",
     author: {
       name: "DNSChecker Systems Admin Team",
       role: "Windows & Linux Infrastructure Engineer"
@@ -160,7 +160,7 @@ export const ALL_ARTICLES: Article[] = [
     secondaryKeywords: ["cmd ipconfig", "find ip address command prompt", "powershell get ip", "check public ip cmd", "windows ip lookup command"],
     searchIntent: "Informational",
     tags: ["CMD", "PowerShell", "Windows", "Networking", "ipconfig", "Terminal"],
-    excerpt: "Quickly find your local and public IP addresses on Windows 10 & 11 using CMD and PowerShell commands like ipconfig, curl, and Test-NetConnection.",
+    excerpt: "Find your local and public IPv4 addresses on Windows using ipconfig, Get-NetIPAddress, and curl.exe. Learn which address to use when troubleshooting.",
     metaDescription: "Learn how to find your IP address in Windows CMD and PowerShell. Step-by-step commands for local private IP, default gateway, and public external IP lookup.",
     canonicalUrl: "https://www.dnschecker.space/blog/how-to-find-ip-address-in-windows-cmd",
     toolLink: "/my-ip",
@@ -180,7 +180,7 @@ export const ALL_ARTICLES: Article[] = [
       },
       {
         question: "What is the fastest command to get just the IP without extra text?",
-        answer: "In PowerShell, run: (Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias 'Wi-Fi*').IPAddress. Or in CMD: curl icanhazip.com."
+        answer: "In PowerShell, run (Get-NetIPAddress -AddressFamily IPv4 -InterfaceIndex 12).IPAddress after replacing 12 with your adapter’s interface index. For the public IPv4 address, run curl.exe -4 https://api.ipify.org in either shell."
       }
     ],
     relatedSlugs: ["what-is-my-ip-address", "how-to-troubleshoot-dns-errors", "how-to-check-open-ports"],
@@ -225,30 +225,31 @@ export const ALL_ARTICLES: Article[] = [
           <span>3. Find Your Public IP via CMD &amp; PowerShell</span>
         </h3>
         <p>
-          Because <code>ipconfig</code> cannot see beyond your router, you can query a lightweight remote endpoint right from the terminal using Windows 10/11 native <code>curl</code>:
+          To see the IPv4 address an external service sees, run this command in CMD or PowerShell. Use <code>curl.exe</code> explicitly because Windows PowerShell 5.1 can map <code>curl</code> to <code>Invoke-WebRequest</code>.
         </p>
         <div className="p-4 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl overflow-x-auto shadow-inner">
-          <code>curl -s https://api.ipify.org</code>
+          <code>curl.exe -4 --silent --show-error --max-time 10 https://api.ipify.org</code>
         </div>
         <p className="text-sm">
-          This command immediately returns your public IPv4 address without opening a browser.
+          The response is your connection’s public IPv4 address as seen by ipify. With a VPN or proxy, that address can differ from the one your internet provider assigned. Compare it with <a href="/my-ip" className="underline">the DNSChecker IP tool</a> using the same connection.
         </p>
+
+        <h3 id="powershell-native" className="text-xl font-bold text-slate-900 pt-4 flex items-center gap-2">
+          <Terminal className="h-5 w-5 text-emerald-600" />
+          <span>4. List local IPv4 addresses in PowerShell</span>
+        </h3>
+        <p>Use the interface alias to distinguish Wi-Fi, Ethernet and VPN adapters. For a single adapter, replace <code>12</code> with its interface index.</p>
+        <pre className="p-4 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl overflow-x-auto"><code>{"Get-NetIPAddress -AddressFamily IPv4 | Format-Table InterfaceIndex, InterfaceAlias, IPAddress\n(Get-NetIPAddress -AddressFamily IPv4 -InterfaceIndex 12).IPAddress"}</code></pre>
 
         <h3 id="troubleshooting-cmd" className="text-xl font-bold text-slate-900 pt-4 flex items-center gap-2">
           <Zap className="h-5 w-5 text-emerald-600" />
           <span>5. Troubleshooting Windows IP &amp; DNS Cache</span>
         </h3>
         <p>
-          If you encounter connection drops or DNS resolution conflicts, execute this standard renewal sequence:
+          An address starting with <code>169.254.</code> on your active adapter can indicate that Windows did not receive a DHCP lease. Check the Wi-Fi or Ethernet connection first. If the IP is working but a name resolves to an old address, try <code>ipconfig /flushdns</code> and compare results with the <a href="/dns" className="underline">DNS lookup tool</a>.
         </p>
-        <div className="p-4 bg-slate-900 text-slate-300 font-mono text-xs rounded-xl overflow-x-auto space-y-2">
-          <div><span className="text-slate-500"># Flush stale DNS cache</span></div>
-          <div className="text-emerald-400">ipconfig /flushdns</div>
-          <div><span className="text-slate-500"># Release current DHCP lease</span></div>
-          <div className="text-emerald-400">ipconfig /release</div>
-          <div><span className="text-slate-500"># Request fresh IP lease from router</span></div>
-          <div className="text-emerald-400">ipconfig /renew</div>
-        </div>
+        <p><code>ipconfig /release</code> can disconnect a DHCP adapter. Avoid running it over Remote Desktop or SSH. If you manage the computer locally and need a new lease, try <code>ipconfig /renew</code> first.</p>
+        <p>Microsoft references: <a className="underline" href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig">ipconfig</a>, <a className="underline" href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipaddress">Get-NetIPAddress</a>, and <a className="underline" href="https://learn.microsoft.com/en-us/windows/curl/">curl on Windows</a>.</p>
       </div>
     )
   },
